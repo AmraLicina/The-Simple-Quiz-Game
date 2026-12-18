@@ -3,12 +3,14 @@ Ein Pixel-Art-Quizspiel in Unity, in dem ein Host durch die Show führt, man ein
 Charakter wählt und Fragen zu verschiedenen Themen beantwortet, um Punkte
 zu sammeln.
 
+![Gameplay](Screenshots/GamePlayQuiz.gif)
+
 ## Features
--Charakterauswahl mit animiertem Einlauf auf die Bühne
--Dialogsystem mit Host Portrait
--Themenauswahl mit Multiple-Choice Fragen
--Sofortiges Feedback (richtig/falsch) und Punktzahl am Ende
--Bedienung per Maus und Leertaste
+- Charakterauswahl mit animiertem Einlauf auf die Bühne
+- Dialogsystem mit Host Portrait
+- Themenauswahl mit Multiple-Choice Fragen
+- Sofortiges Feedback (richtig/falsch) und Punktzahl am Ende
+- Bedienung per Maus und Leertaste
 
 ## Technik
 - Unity 6, C#
