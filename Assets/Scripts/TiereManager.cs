@@ -9,9 +9,15 @@ public class TiereManager : MonoBehaviour
     [SerializeField] GameObject answerButtons;
     [SerializeField] GameObject skipButton;
     [SerializeField] Text[] answerLabels;
+    [SerializeField] Logic gameManager;
 
     private int questionIndex;
     private int score;
+    private bool quizFinished;
+
+    void Start(){
+        skipButton.SetActive(false);
+    }
 
     void Update()
     {
@@ -43,6 +49,7 @@ public class TiereManager : MonoBehaviour
         skipButton.SetActive(false);
         questionIndex = 0;
         score = 0;
+        quizFinished = false;
         ShowQuestion();
     }
 
@@ -69,11 +76,19 @@ public class TiereManager : MonoBehaviour
     }
 
     public void OnNextClicked(){
+        if(quizFinished){
+            skipButton.SetActive(false);
+            gameManager.AskForNewTopic();
+            return;
+        }
+
         skipButton.SetActive(false);
         questionIndex++;
 
         if(questionIndex >= questions.Length){
             dialogueText.text = "Das Quiz ist abgeschlossen! Du hast " + score + " von " + questions.Length + " Fragen richtig beantwortet!";
+            quizFinished = true;
+            skipButton.SetActive(true);
         } else {
             answerButtons.SetActive(true);
             ShowQuestion();

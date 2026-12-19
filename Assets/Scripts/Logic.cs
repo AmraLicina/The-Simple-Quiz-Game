@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class Logic : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class Logic : MonoBehaviour
     public TMP_Text dialogueText;
     public GameObject topicButtons;
     public GameObject skipButton;
+    public GameObject jaNeinButtons;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,7 +48,7 @@ public class Logic : MonoBehaviour
 
     public void ShowTopicSelection(){
         dialougeBox.SetActive(true);
-        dialogueText.text = "Ein neuer Teilnehmer! Wähle dein Thema.";
+        dialogueText.text = "Wähle dein Thema.";
         skipButton.SetActive(false);
         topicButtons.SetActive(true);
     }
@@ -54,6 +56,20 @@ public class Logic : MonoBehaviour
     public void exitGame(){
         Debug.Log("Spiel wird beendet");
         Application.Quit();
+    }
+
+    public void AskForNewTopic(){
+        dialogueText.text = "Möchtest du ein neues Thema wählen?";
+        jaNeinButtons.SetActive(true);
+    }
+
+    public void OnYesClicked(){
+        jaNeinButtons.SetActive(false);
+        ShowTopicSelection();
+    }
+
+    public void OnNoClicked(){
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
 

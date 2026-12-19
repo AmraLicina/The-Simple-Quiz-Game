@@ -9,9 +9,15 @@ public class GeographieManager : MonoBehaviour
     [SerializeField] GameObject answerButtons;
     [SerializeField] GameObject skipButton;
     [SerializeField] Text[] answerLabels;
+    [SerializeField] Logic gameManager;
 
     private int questionIndex;
     private int score;
+    private bool quizFinished;
+
+    void Start(){
+        skipButton.SetActive(false);
+    }
 
     void Update()
     {
@@ -25,7 +31,7 @@ public class GeographieManager : MonoBehaviour
        "Frage 1: Welcher Ozean liegt zwischen Nordamerika und Europa?",
        "Frage 2: Welche Stadt ist die Hauptstadt von Brasilien?",
        "Frage 3: Wie heißt die größte Insel der Welt?",
-       "Frage 4: Welche Nationalflagge ist die einzige, die aus mehr als 4 Ecken besteht?" 
+       "Frage 4: Welche Nationalflagge ist die einzige, die die nicht rechteckig ist?" 
     };
 
     private string[,] answers = {
@@ -43,6 +49,7 @@ public class GeographieManager : MonoBehaviour
         skipButton.SetActive(false);
         questionIndex = 0;
         score = 0;
+        quizFinished = false;
         ShowQuestion();
     }
 
@@ -69,11 +76,19 @@ public class GeographieManager : MonoBehaviour
     }
 
     public void OnNextClicked(){
+        if(quizFinished){
+            skipButton.SetActive(false);
+            gameManager.AskForNewTopic();
+            return;
+        }
+        
         skipButton.SetActive(false);
         questionIndex++;
 
         if(questionIndex >= questions.Length){
             dialogueText.text = "Das Quiz ist abgeschlossen! Du hast " + score + " von " + questions.Length + " Fragen richtig beantwortet!";
+            quizFinished = true;
+            skipButton.SetActive(true);
         } else {
             answerButtons.SetActive(true);
             ShowQuestion();
