@@ -22,6 +22,8 @@ zu sammeln.
 - Weitere Themen zur Auswahl
 - Soundeffekte und Musik
 
+▶ **[The Simple Quiz auf itch.io spielen](https://amralicina.itch.io/the-simple-quiz)**
+
 ## Credits
 - Programmierung und Design: Amra Licina
 - Assets/Grafiken: Amra Licina
