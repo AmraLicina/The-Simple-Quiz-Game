@@ -20,7 +20,6 @@ zu sammeln.
 
 ## Geplante Erweiterungen
 - Weitere Themen zur Auswahl
-- Neustart / Rückkehr zur Themenwahl nach dem Quiz
 - Soundeffekte und Musik
 
 ## Credits
